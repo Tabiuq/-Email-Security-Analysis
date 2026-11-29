@@ -1,0 +1,190 @@
+{
+  "file": "05_m365_voicemail_html_attachment.eml",
+  "verdict": "MALICIOUS",
+  "score": 100,
+  "subject": "New voicemail from +1 (540) 555-0142 - 00:47 duration",
+  "date": "Thu, 26 Nov 2026 09:30:37 +0000",
+  "from": {
+    "name": "Microsoft 365 Voicemail",
+    "address": "no-reply@m365-secure-notice.test"
+  },
+  "return_path": "no-reply@m365-secure-notice.test",
+  "reply_to": "",
+  "source_ip": "198.51.100.45",
+  "authentication": {
+    "spf": "softfail",
+    "dkim": "fail",
+    "dmarc": "fail",
+    "dmarc_policy": "quarantine"
+  },
+  "hops": [
+    {
+      "hop": 1,
+      "from": "mail.m365-secure-notice.test",
+      "by": "mx1.northbridge.example",
+      "ip": "198.51.100.45",
+      "helo": "",
+      "time": "2026-11-26T09:30:41+00:00",
+      "delay_s": null
+    },
+    {
+      "hop": 2,
+      "from": "mx1.northbridge.example",
+      "by": "mbx01.northbridge.example",
+      "ip": "10.20.0.5",
+      "helo": "",
+      "time": "2026-11-26T09:30:44+00:00",
+      "delay_s": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "ATT-HTMLFORM",
+      "severity": "critical",
+      "title": "HTML attachment contains a password form (local phishing page)",
+      "evidence": "form posts to https://198.51.100.45/vm/collect.php",
+      "category": "attachment"
+    },
+    {
+      "id": "AUTH-DMARC",
+      "severity": "high",
+      "title": "DMARC fail - From domain not authenticated",
+      "evidence": "header.from=m365-secure-notice.test, policy p=quarantine",
+      "category": "authentication"
+    },
+    {
+      "id": "SPOOF-BRAND",
+      "severity": "high",
+      "title": "Brand name in display name, but not sent from the brand's domain",
+      "evidence": "\"Microsoft 365 Voicemail\" from m365-secure-notice.test, expected microsoft.com",
+      "category": "impersonation"
+    },
+    {
+      "id": "ATT-RISKY",
+      "severity": "high",
+      "title": "Risky attachment type (.htm)",
+      "evidence": "Voicemail_0412.wav.htm",
+      "category": "attachment"
+    },
+    {
+      "id": "ATT-DOUBLEEXT",
+      "severity": "high",
+      "title": "Double extension disguises the real file type",
+      "evidence": "Voicemail_0412.wav.htm looks like .wav but is .htm",
+      "category": "attachment"
+    },
+    {
+      "id": "URL-IPHOST",
+      "severity": "high",
+      "title": "URL points to a raw IP address",
+      "evidence": "https://198.51.100.45/vm/collect.php",
+      "category": "url"
+    },
+    {
+      "id": "ATT-OBFUSCATION",
+      "severity": "high",
+      "title": "Script obfuscation in HTML attachment",
+      "evidence": "atob/unescape/eval/fromCharCode",
+      "category": "attachment"
+    },
+    {
+      "id": "URL-PUNYCODE",
+      "severity": "high",
+      "title": "Punycode (internationalised) hostname, often used for homoglyph lookalikes",
+      "evidence": "xn--mcrosoft-voicemail-6pb.test",
+      "category": "url"
+    },
+    {
+      "id": "AUTH-SPF",
+      "severity": "medium",
+      "title": "SPF softfail",
+      "evidence": "sending IP 198.51.100.45 is not authorised for m365-secure-notice.test",
+      "category": "authentication"
+    },
+    {
+      "id": "AUTH-DKIM",
+      "severity": "medium",
+      "title": "DKIM fail",
+      "evidence": "signature did not verify (altered or forged)",
+      "category": "authentication"
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://198.51.100.45/vm/collect.php",
+      "display_text": "",
+      "host": "198.51.100.45",
+      "flags": [
+        "URL-IPHOST"
+      ]
+    },
+    {
+      "url": "https://xn--mcrosoft-voicemail-6pb.test/play?id=0412",
+      "display_text": "play it online",
+      "host": "xn--mcrosoft-voicemail-6pb.test",
+      "flags": [
+        "URL-PUNYCODE"
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "filename": "Voicemail_0412.wav.htm",
+      "declared_type": "text/html",
+      "size": 730,
+      "sha256": "d85fc4e44c00e7ec8cad0a86396a416b0c0f56c00d9b27431d440b19b1a706b7",
+      "flags": [
+        "ATT-RISKY",
+        "ATT-DOUBLEEXT",
+        "ATT-HTMLFORM",
+        "ATT-OBFUSCATION"
+      ]
+    }
+  ],
+  "iocs": {
+    "ips": [
+      "198.51.100.45"
+    ],
+    "domains": [
+      "m365-secure-notice.test",
+      "xn--mcrosoft-voicemail-6pb.test"
+    ],
+    "urls": [
+      "https://198.51.100.45/vm/collect.php",
+      "https://xn--mcrosoft-voicemail-6pb.test/play?id=0412"
+    ],
+    "emails": [
+      "no-reply@m365-secure-notice.test"
+    ],
+    "sha256": [
+      "d85fc4e44c00e7ec8cad0a86396a416b0c0f56c00d9b27431d440b19b1a706b7"
+    ]
+  },
+  "recommendations": [
+    {
+      "type": "Response",
+      "area": "triage",
+      "action": "Purge the message from all mailboxes, block the IOCs, and check whether anyone clicked, replied or entered credentials (reset and revoke sessions if so)."
+    },
+    {
+      "type": "Policy",
+      "area": "authentication",
+      "action": "Move DMARC to p=quarantine then p=reject; quarantine SPF hard-fail and DMARC-fail mail at the gateway."
+    },
+    {
+      "type": "Policy",
+      "area": "impersonation",
+      "action": "Turn on executive and vendor impersonation protection; require out-of-band verification for payment or bank changes."
+    },
+    {
+      "type": "Policy",
+      "area": "attachment",
+      "action": "Block HTML, macro-enabled and executable attachments from external senders; detonate others in a sandbox; block internet macros by GPO."
+    },
+    {
+      "type": "Policy",
+      "area": "url",
+      "action": "Enable URL rewriting / time-of-click scanning; block newly registered and lookalike domains; strip userinfo URLs."
+    }
+  ]
+}

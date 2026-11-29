@@ -1,0 +1,53 @@
+Return-Path: <s.whitfield@atlas-packaging.example>
+Received: from mx1.northbridge.example (mx1.northbridge.example [10.20.0.5])
+	by mbx01.northbridge.example (Postfix) with ESMTPS id 2P8AsD
+	for <ap@northbridge.example>; Sat, 28 Nov 2026 02:47:15 +0000 (UTC)
+Received: from mail.atlas-packaging.example (mail.atlas-packaging.example [192.0.2.80])
+	by mx1.northbridge.example (Postfix) with ESMTPS id 7G3H5J
+	for <ap@northbridge.example>; Sat, 28 Nov 2026 02:47:13 +0000 (UTC)
+Authentication-Results: mx1.northbridge.example;
+	spf=pass smtp.mailfrom=s.whitfield@atlas-packaging.example;
+	dkim=pass header.d=atlas-packaging.example header.s=default;
+	dmarc=pass (p=reject) header.from=atlas-packaging.example
+DKIM-Signature: v=1; a=rsa-sha256; d=atlas-packaging.example; s=default; h=from:to:subject:date; bh=lab+placeholder=; b=lab+placeholder=
+From: Sarah Whitfield <s.whitfield@atlas-packaging.example>
+Reply-To: Sarah Whitfield <s.whitfield@atlas-packaqing.example>
+To: ap@northbridge.example
+Subject: RE: PO-4471 - updated remittance details
+In-Reply-To: <po4471.thread.3@northbridge.example>
+References: <po4471.thread.1@atlas-packaging.example> <po4471.thread.3@northbridge.example>
+Date: Sat, 28 Nov 2026 02:47:09 +0000
+Message-ID: <aw-20261128-0247@atlas-packaging.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==BOUNDARY_7=="
+
+--==BOUNDARY_7==
+Content-Type: text/plain; charset="utf-8"
+
+Hi team,
+
+Following our audit, our bank details have changed effective immediately.
+Please update our remittance information before processing payment for
+PO-4471 and the outstanding balance. The signed bank letter is on our
+secure portal:
+
+https://docs.atlas-packaging.example@203.0.113.90/secure/bank-letter
+
+Please confirm once updated. I'm travelling, so email is the best way to reach me.
+
+Thanks,
+Sarah Whitfield
+Accounts Receivable, Atlas Packaging
+
+--==BOUNDARY_7==
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi team,</p>
+<p>Following our audit, our bank details have changed effective immediately. Please update our remittance information before processing payment for PO-4471 and the outstanding balance. The signed bank letter is on our secure portal:</p>
+<p><a href="https://docs.atlas-packaging.example@203.0.113.90/secure/bank-letter">https://docs.atlas-packaging.example/secure/bank-letter</a></p>
+<p>Please confirm once updated. I'm travelling, so email is the best way to reach me.</p>
+<p>Thanks,<br>Sarah Whitfield<br>Accounts Receivable, Atlas Packaging</p>
+</body></html>
+
+--==BOUNDARY_7==--

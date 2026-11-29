@@ -1,0 +1,34 @@
+Return-Path: <dreeves.ceo.office@freemail.example>
+Received: from mx1.northbridge.example (mx1.northbridge.example [10.20.0.5])
+	by mbx01.northbridge.example (Postfix) with ESMTPS id 7H2LmQ
+	for <m.okafor@northbridge.example>; Mon, 23 Nov 2026 08:14:52 +0000 (UTC)
+Received: from out-17.smtp.freemail.example (out-17.smtp.freemail.example [198.51.100.17])
+	by mx1.northbridge.example (Postfix) with ESMTPS id 2B8C4D
+	for <m.okafor@northbridge.example>; Mon, 23 Nov 2026 08:14:50 +0000 (UTC)
+Authentication-Results: mx1.northbridge.example;
+	spf=pass smtp.mailfrom=dreeves.ceo.office@freemail.example;
+	dkim=pass header.d=freemail.example header.s=fm1;
+	dmarc=pass (p=none) header.from=freemail.example
+DKIM-Signature: v=1; a=rsa-sha256; d=freemail.example; s=fm1; h=from:to:subject:date; bh=lab+placeholder=; b=lab+placeholder=
+From: "Daniel Reeves - CEO" <dreeves.ceo.office@freemail.example>
+Reply-To: "Daniel Reeves" <d.reeves.exec@mailbox-secure.test>
+To: m.okafor@northbridge.example
+Subject: Quick favor - confidential
+Date: Mon, 23 Nov 2026 08:14:44 +0000
+Message-ID: <CAF8x9Kq3=mN1@mail.freemail.example>
+X-Mailer: freemail-webmail 4.2
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Mary,
+
+Are you at your desk? I'm in back-to-back board meetings and can't take calls.
+
+I need you to purchase 8 gift cards ($500 each) for a client appreciation
+gesture today. It's urgent and confidential, please don't mention it to
+anyone until I announce it. Scratch the backs and send me photos of the codes
+as soon as possible. I'll make sure you're reimbursed this afternoon.
+
+Sent from my iPhone
+Daniel Reeves
+Chief Executive Officer

@@ -1,0 +1,96 @@
+{
+  "file": "01_legit_it_newsletter.eml",
+  "verdict": "CLEAN",
+  "score": 10,
+  "subject": "IT Newsletter - November: MFA app update and holiday support hours",
+  "date": "Fri, 20 Nov 2026 14:02:05 +0000",
+  "from": {
+    "name": "Northbridge IT",
+    "address": "it-news@northbridge.example"
+  },
+  "return_path": "bounces@northbridge.example",
+  "reply_to": "",
+  "source_ip": "192.0.2.25",
+  "authentication": {
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "dmarc_policy": "reject"
+  },
+  "hops": [
+    {
+      "hop": 1,
+      "from": "mail-out.northbridge.example",
+      "by": "mx1.northbridge.example",
+      "ip": "192.0.2.25",
+      "helo": "",
+      "time": "2026-11-20T14:02:09+00:00",
+      "delay_s": null
+    },
+    {
+      "hop": 2,
+      "from": "mx1.northbridge.example",
+      "by": "mbx01.northbridge.example",
+      "ip": "10.20.0.5",
+      "helo": "",
+      "time": "2026-11-20T14:02:11+00:00",
+      "delay_s": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "CONTENT-CREDENTIAL",
+      "severity": "medium",
+      "title": "Credential language",
+      "evidence": "password",
+      "category": "social engineering"
+    },
+    {
+      "id": "AUTH-PASS",
+      "severity": "info",
+      "title": "SPF, DKIM and DMARC all pass",
+      "evidence": "northbridge.example really sent this - authentication proves the domain, not the intent",
+      "category": "authentication"
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://intranet.northbridge.example/it/holiday-hours",
+      "display_text": "https://intranet.northbridge.example/it/holiday-hours",
+      "host": "intranet.northbridge.example",
+      "flags": []
+    }
+  ],
+  "attachments": [],
+  "iocs": {
+    "ips": [
+      "192.0.2.25"
+    ],
+    "domains": [],
+    "urls": [
+      "https://intranet.northbridge.example/it/holiday-hours"
+    ],
+    "emails": [
+      "bounces@northbridge.example",
+      "it-news@northbridge.example"
+    ],
+    "sha256": []
+  },
+  "recommendations": [
+    {
+      "type": "Response",
+      "area": "triage",
+      "action": "Purge the message from all mailboxes, block the IOCs, and check whether anyone clicked, replied or entered credentials (reset and revoke sessions if so)."
+    },
+    {
+      "type": "Policy",
+      "area": "authentication",
+      "action": "Move DMARC to p=quarantine then p=reject; quarantine SPF hard-fail and DMARC-fail mail at the gateway."
+    },
+    {
+      "type": "Awareness",
+      "area": "social engineering",
+      "action": "Train users on urgency, secrecy and payment-change red flags; promote the Report Phish button; run simulations."
+    }
+  ]
+}

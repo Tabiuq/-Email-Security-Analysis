@@ -1,0 +1,43 @@
+Return-Path: <accounts@globalfreight-invoices.test>
+Received: from mx1.northbridge.example (mx1.northbridge.example [10.20.0.5])
+	by mbx01.northbridge.example (Postfix) with ESMTPS id 9Y4UiO
+	for <ap@northbridge.example>; Fri, 27 Nov 2026 13:22:08 +0000 (UTC)
+Received: from mail.globalfreight-invoices.test (unknown [203.0.113.150])
+	by mx1.northbridge.example (Postfix) with ESMTP id 1F6E3D
+	for <ap@northbridge.example>; Fri, 27 Nov 2026 13:22:06 +0000 (UTC)
+Authentication-Results: mx1.northbridge.example;
+	spf=neutral smtp.mailfrom=accounts@globalfreight-invoices.test;
+	dkim=none;
+	dmarc=none header.from=globalfreight-invoices.test
+From: "Global Freight Accounts" <accounts@globalfreight-invoices.test>
+To: ap@northbridge.example
+Subject: OVERDUE: Invoice INV-88213 - final notice before collections
+Date: Fri, 27 Nov 2026 13:21:59 +0000
+Message-ID: <inv88213.20261127@globalfreight-invoices.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="==BOUNDARY_6=="
+
+--==BOUNDARY_6==
+Content-Type: text/plain; charset="utf-8"
+
+Dear Accounts Payable,
+
+Invoice INV-88213 for $18,940.00 is now 45 days overdue. Please review the
+attached invoice and remit payment today to avoid referral to collections.
+
+If the document displays "Protected View", click "Enable Content" to view
+the invoice correctly.
+
+Regards,
+Global Freight Accounts Receivable
+
+--==BOUNDARY_6==
+Content-Type: application/pdf; name="INV-88213.pdf.docm"
+Content-Disposition: attachment; filename="INV-88213.pdf.docm"
+Content-Transfer-Encoding: base64
+
+TEFCIFNBTVBMRSAtIGhhcm1sZXNzIHBsYWNlaG9sZGVyLiBBIHJlYWwgbHVyZSB3b3VsZCBiZSBh
+IG1hY3JvLWVuYWJsZWQgV29yZCBkb2N1bWVudC4gVGhpcyBmaWxlIGNvbnRhaW5zIG5vIG1hY3Jv
+cyBhbmQgaXMgbm90IGEgdmFsaWQgT2ZmaWNlIGZpbGUuCg==
+
+--==BOUNDARY_6==--

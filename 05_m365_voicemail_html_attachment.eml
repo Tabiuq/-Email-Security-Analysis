@@ -1,0 +1,49 @@
+Return-Path: <no-reply@m365-secure-notice.test>
+Received: from mx1.northbridge.example (mx1.northbridge.example [10.20.0.5])
+	by mbx01.northbridge.example (Postfix) with ESMTPS id 6W2ErT
+	for <h.kim@northbridge.example>; Thu, 26 Nov 2026 09:30:44 +0000 (UTC)
+Received: from mail.m365-secure-notice.test (mail.m365-secure-notice.test [198.51.100.45])
+	by mx1.northbridge.example (Postfix) with ESMTPS id 4A7B9C
+	for <h.kim@northbridge.example>; Thu, 26 Nov 2026 09:30:41 +0000 (UTC)
+Authentication-Results: mx1.northbridge.example;
+	spf=softfail smtp.mailfrom=no-reply@m365-secure-notice.test;
+	dkim=fail (signature did not verify) header.d=m365-secure-notice.test;
+	dmarc=fail (p=quarantine) header.from=m365-secure-notice.test
+From: "Microsoft 365 Voicemail" <no-reply@m365-secure-notice.test>
+To: h.kim@northbridge.example
+Subject: New voicemail from +1 (540) 555-0142 - 00:47 duration
+Date: Thu, 26 Nov 2026 09:30:37 +0000
+Message-ID: <vm-0412-8823@m365-secure-notice.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="==BOUNDARY_5=="
+
+--==BOUNDARY_5==
+Content-Type: text/html; charset="utf-8"
+
+<html><body style="font-family:Segoe UI,Arial">
+<p>You received a new voicemail.</p>
+<table><tr><td>From:</td><td>+1 (540) 555-0142</td></tr><tr><td>Length:</td><td>00:47</td></tr></table>
+<p>Open the attached audio file to listen, or <a href="https://xn--mcrosoft-voicemail-6pb.test/play?id=0412">play it online</a>.</p>
+<p>Microsoft 365</p>
+</body></html>
+
+--==BOUNDARY_5==
+Content-Type: text/html; name="Voicemail_0412.wav.htm"
+Content-Disposition: attachment; filename="Voicemail_0412.wav.htm"
+Content-Transfer-Encoding: base64
+
+PCFET0NUWVBFIGh0bWw+CjxodG1sPjxoZWFkPjx0aXRsZT5Wb2ljZW1haWw8L3RpdGxlPjwvaGVh
+ZD4KPGJvZHk+CjwhLS0gTEFCIFNBTVBMRTogaW5lcnQgY3JlZGVudGlhbC1oYXJ2ZXN0aW5nIHBh
+Z2UuIFRoZSBmb3JtIGFjdGlvbiBwb2ludHMgdG8KICAgICBhbiBSRkMgNTczNyBkb2N1bWVudGF0
+aW9uIGFkZHJlc3MgYW5kIHRoZSBzY3JpcHQgb25seSBkZWNvZGVzIGEgc3RyaW5nLiAtLT4KPGgz
+PlNpZ24gaW4gdG8gcGxheSB5b3VyIHZvaWNlbWFpbDwvaDM+Cjxmb3JtIG1ldGhvZD0iUE9TVCIg
+YWN0aW9uPSJodHRwczovLzE5OC41MS4xMDAuNDUvdm0vY29sbGVjdC5waHAiPgogIDxpbnB1dCB0
+eXBlPSJlbWFpbCIgbmFtZT0ibG9naW4iIHZhbHVlPSJoLmtpbUBub3J0aGJyaWRnZS5leGFtcGxl
+Ij4KICA8aW5wdXQgdHlwZT0icGFzc3dvcmQiIG5hbWU9InBhc3N3ZCIgcGxhY2Vob2xkZXI9IlBh
+c3N3b3JkIj4KICA8YnV0dG9uIHR5cGU9InN1Ym1pdCI+U2lnbiBpbjwvYnV0dG9uPgo8L2Zvcm0+
+CjxzY3JpcHQ+CiAgLy8gdHlwaWNhbCBvYmZ1c2NhdGlvbiBwYXR0ZXJuOiBwYXlsb2FkIGhpZGRl
+biBpbiBiYXNlNjQgYW5kIGRlY29kZWQgYXQgcnVudGltZQogIHZhciBwID0gYXRvYigiVEVGQ0lG
+TkJUVkJNUlRvZ2RHaHBjeUJ6ZEhKcGJtY2dhWE1nYUdGeWJXeGxjM009Iik7CiAgZG9jdW1lbnQu
+dGl0bGUgPSAiVm9pY2VtYWlsIjsKPC9zY3JpcHQ+CjwvYm9keT48L2h0bWw+Cg==
+
+--==BOUNDARY_5==--

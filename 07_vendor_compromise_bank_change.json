@@ -1,0 +1,174 @@
+{
+  "file": "07_vendor_compromise_bank_change.eml",
+  "verdict": "MALICIOUS",
+  "score": 100,
+  "subject": "RE: PO-4471 - updated remittance details",
+  "date": "Sat, 28 Nov 2026 02:47:09 +0000",
+  "from": {
+    "name": "Sarah Whitfield",
+    "address": "s.whitfield@atlas-packaging.example"
+  },
+  "return_path": "s.whitfield@atlas-packaging.example",
+  "reply_to": "s.whitfield@atlas-packaqing.example",
+  "source_ip": "192.0.2.80",
+  "authentication": {
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "dmarc_policy": "reject"
+  },
+  "hops": [
+    {
+      "hop": 1,
+      "from": "mail.atlas-packaging.example",
+      "by": "mx1.northbridge.example",
+      "ip": "192.0.2.80",
+      "helo": "",
+      "time": "2026-11-28T02:47:13+00:00",
+      "delay_s": null
+    },
+    {
+      "hop": 2,
+      "from": "mx1.northbridge.example",
+      "by": "mbx01.northbridge.example",
+      "ip": "10.20.0.5",
+      "helo": "",
+      "time": "2026-11-28T02:47:15+00:00",
+      "delay_s": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "URL-USERINFO",
+      "severity": "critical",
+      "title": "URL uses the @ trick to hide its real host",
+      "evidence": "https://docs.atlas-packaging.example@203.0.113.90/secure/bank-letter -> real host is 203.0.113.90, 'docs.atlas-packaging.example' is just a username",
+      "category": "url"
+    },
+    {
+      "id": "ALIGN-REPLYTO",
+      "severity": "high",
+      "title": "Reply-To diverts replies to a different domain (lookalike)",
+      "evidence": "From atlas-packaging.example -> Reply-To s.whitfield@atlas-packaqing.example imitating atlas-packaging.example",
+      "category": "spoofing"
+    },
+    {
+      "id": "BEC-THREAD",
+      "severity": "high",
+      "title": "Reply in an existing thread with replies diverted to a lookalike",
+      "evidence": "In-Reply-To present; Reply-To s.whitfield@atlas-packaqing.example",
+      "category": "impersonation"
+    },
+    {
+      "id": "URL-IPHOST",
+      "severity": "high",
+      "title": "URL points to a raw IP address",
+      "evidence": "https://docs.atlas-packaging.example@203.0.113.90/secure/bank-letter",
+      "category": "url"
+    },
+    {
+      "id": "URL-MISMATCH",
+      "severity": "high",
+      "title": "Link text shows one address but goes to another",
+      "evidence": "shows docs.atlas-packaging.example, actually goes to 203.0.113.90",
+      "category": "url"
+    },
+    {
+      "id": "BEC-BANKCHANGE",
+      "severity": "high",
+      "title": "Request to change payment / bank details",
+      "evidence": "bank details, payment, remittance",
+      "category": "impersonation"
+    },
+    {
+      "id": "CONTENT-SECRECY",
+      "severity": "medium",
+      "title": "Secrecy language",
+      "evidence": "travelling",
+      "category": "social engineering"
+    },
+    {
+      "id": "CONTENT-FINANCIAL",
+      "severity": "medium",
+      "title": "Financial language",
+      "evidence": "bank details, payment, remittance",
+      "category": "social engineering"
+    },
+    {
+      "id": "CONTENT-URGENCY",
+      "severity": "low",
+      "title": "Urgency language",
+      "evidence": "immediately",
+      "category": "social engineering"
+    },
+    {
+      "id": "AUTH-PASS",
+      "severity": "info",
+      "title": "SPF, DKIM and DMARC all pass",
+      "evidence": "atlas-packaging.example really sent this - authentication proves the domain, not the intent",
+      "category": "authentication"
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://docs.atlas-packaging.example@203.0.113.90/secure/bank-letter",
+      "display_text": "https://docs.atlas-packaging.example/secure/bank-letter",
+      "host": "203.0.113.90",
+      "flags": [
+        "URL-USERINFO",
+        "URL-IPHOST",
+        "URL-MISMATCH"
+      ]
+    }
+  ],
+  "attachments": [],
+  "iocs": {
+    "ips": [
+      "192.0.2.80",
+      "203.0.113.90"
+    ],
+    "domains": [
+      "atlas-packaging.example"
+    ],
+    "urls": [
+      "https://docs.atlas-packaging.example@203.0.113.90/secure/bank-letter"
+    ],
+    "emails": [
+      "s.whitfield@atlas-packaging.example",
+      "s.whitfield@atlas-packaqing.example"
+    ],
+    "sha256": []
+  },
+  "recommendations": [
+    {
+      "type": "Response",
+      "area": "triage",
+      "action": "Purge the message from all mailboxes, block the IOCs, and check whether anyone clicked, replied or entered credentials (reset and revoke sessions if so)."
+    },
+    {
+      "type": "Policy",
+      "area": "authentication",
+      "action": "Move DMARC to p=quarantine then p=reject; quarantine SPF hard-fail and DMARC-fail mail at the gateway."
+    },
+    {
+      "type": "Policy",
+      "area": "spoofing",
+      "action": "Enable anti-spoofing and lookalike-domain detection; register common typos of your domain; flag Reply-To mismatches."
+    },
+    {
+      "type": "Policy",
+      "area": "impersonation",
+      "action": "Turn on executive and vendor impersonation protection; require out-of-band verification for payment or bank changes."
+    },
+    {
+      "type": "Policy",
+      "area": "url",
+      "action": "Enable URL rewriting / time-of-click scanning; block newly registered and lookalike domains; strip userinfo URLs."
+    },
+    {
+      "type": "Awareness",
+      "area": "social engineering",
+      "action": "Train users on urgency, secrecy and payment-change red flags; promote the Report Phish button; run simulations."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+Return-Path: <bounce-77213@mailer-x.test>
+Received: from mx1.northbridge.example (mx1.northbridge.example [10.20.0.5])
+	by mbx01.northbridge.example (Postfix) with ESMTPS id 3R5TyU
+	for <r.garcia@northbridge.example>; Wed, 25 Nov 2026 11:07:19 +0000 (UTC)
+Received: from unknown (HELO northbridge.example) ([203.0.113.88])
+	by mx1.northbridge.example (Postfix) with ESMTP id 8D4F2B
+	for <r.garcia@northbridge.example>; Wed, 25 Nov 2026 11:07:17 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+	by bulk-sender-02.mailer-x.test with SMTP id q9Lx
+	; Wed, 25 Nov 2026 07:52:03 +0000
+Authentication-Results: mx1.northbridge.example;
+	spf=fail (sender IP is 203.0.113.88) smtp.mailfrom=bounce-77213@mailer-x.test;
+	dkim=none (message not signed);
+	dmarc=fail action=none (p=none) header.from=northbridge.example
+Received-SPF: fail (mx1.northbridge.example: domain of mailer-x.test does not designate 203.0.113.88 as permitted sender)
+From: Northbridge Payroll <payroll@northbridge.example>
+To: r.garcia@northbridge.example
+Subject: Your November payslip is ready - review salary adjustment
+Date: Wed, 25 Nov 2026 07:52:01 +0000
+Message-ID: <77213.1732521121@bulk-sender-02.mailer-x.test>
+X-Priority: 1 (Highest)
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==BOUNDARY_4=="
+
+--==BOUNDARY_4==
+Content-Type: text/plain; charset="utf-8"
+
+Your November payslip includes a salary adjustment. Review and confirm your
+direct deposit details before Friday to avoid a delay in payment.
+
+View payslip: https://track.mailer-x.test/r?u=https%3A%2F%2Fpayroll-northbridge.example.secure-hr.test%2Flogin
+
+Northbridge Payroll
+
+--==BOUNDARY_4==
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Your November payslip includes a <b>salary adjustment</b>.</p>
+<p>Review and confirm your direct deposit details before Friday to avoid a delay in payment.</p>
+<p><a href="https://track.mailer-x.test/r?u=https%3A%2F%2Fpayroll-northbridge.example.secure-hr.test%2Flogin">View payslip</a></p>
+<p>Northbridge Payroll</p>
+</body></html>
+
+--==BOUNDARY_4==--

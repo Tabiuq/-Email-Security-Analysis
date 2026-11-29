@@ -1,0 +1,51 @@
+Return-Path: <bounces@northbridge.example>
+Received: from mx1.northbridge.example (mx1.northbridge.example [10.20.0.5])
+	by mbx01.northbridge.example (Postfix) with ESMTPS id 4Q7XkR
+	for <j.afriyie@northbridge.example>; Fri, 20 Nov 2026 14:02:11 +0000 (UTC)
+Received: from mail-out.northbridge.example (mail-out.northbridge.example [192.0.2.25])
+	by mx1.northbridge.example (Postfix) with ESMTPS id 9F2A1C
+	for <j.afriyie@northbridge.example>; Fri, 20 Nov 2026 14:02:09 +0000 (UTC)
+Authentication-Results: mx1.northbridge.example;
+	spf=pass smtp.mailfrom=bounces@northbridge.example;
+	dkim=pass header.d=northbridge.example header.s=sel2026;
+	dmarc=pass (p=reject) header.from=northbridge.example
+DKIM-Signature: v=1; a=rsa-sha256; d=northbridge.example; s=sel2026; h=from:to:subject:date; bh=lab+placeholder+bodyhash=; b=lab+placeholder+signature=
+From: Northbridge IT <it-news@northbridge.example>
+To: All Staff <all-staff@northbridge.example>
+Subject: IT Newsletter - November: MFA app update and holiday support hours
+Date: Fri, 20 Nov 2026 14:02:05 +0000
+Message-ID: <20261120140205.7731@mail-out.northbridge.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==BOUNDARY_1=="
+
+--==BOUNDARY_1==
+Content-Type: text/plain; charset="utf-8"
+
+Hi everyone,
+
+Two quick updates from IT this month:
+
+1. The authenticator app is getting an update next week. You don't need to do
+   anything; it updates automatically.
+2. Holiday support hours are posted on the intranet:
+   https://intranet.northbridge.example/it/holiday-hours
+
+As always, IT will never ask for your password by email. Report anything
+suspicious with the "Report Phish" button.
+
+Northbridge IT
+
+--==BOUNDARY_1==
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi everyone,</p>
+<p>Two quick updates from IT this month:</p>
+<ol><li>The authenticator app is getting an update next week. You don't need to do anything.</li>
+<li>Holiday support hours are posted on the intranet:
+<a href="https://intranet.northbridge.example/it/holiday-hours">https://intranet.northbridge.example/it/holiday-hours</a></li></ol>
+<p>As always, IT will never ask for your password by email. Report anything suspicious with the "Report Phish" button.</p>
+<p>Northbridge IT</p>
+</body></html>
+
+--==BOUNDARY_1==--

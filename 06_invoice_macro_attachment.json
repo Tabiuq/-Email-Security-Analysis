@@ -1,0 +1,157 @@
+{
+  "file": "06_invoice_macro_attachment.eml",
+  "verdict": "MALICIOUS",
+  "score": 100,
+  "subject": "OVERDUE: Invoice INV-88213 - final notice before collections",
+  "date": "Fri, 27 Nov 2026 13:21:59 +0000",
+  "from": {
+    "name": "Global Freight Accounts",
+    "address": "accounts@globalfreight-invoices.test"
+  },
+  "return_path": "accounts@globalfreight-invoices.test",
+  "reply_to": "",
+  "source_ip": "203.0.113.150",
+  "authentication": {
+    "spf": "neutral",
+    "dkim": "none",
+    "dmarc": "none",
+    "dmarc_policy": ""
+  },
+  "hops": [
+    {
+      "hop": 1,
+      "from": "mail.globalfreight-invoices.test",
+      "by": "mx1.northbridge.example",
+      "ip": "203.0.113.150",
+      "helo": "",
+      "time": "2026-11-27T13:22:06+00:00",
+      "delay_s": null
+    },
+    {
+      "hop": 2,
+      "from": "mx1.northbridge.example",
+      "by": "mbx01.northbridge.example",
+      "ip": "10.20.0.5",
+      "helo": "",
+      "time": "2026-11-27T13:22:08+00:00",
+      "delay_s": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "ATT-RISKY",
+      "severity": "high",
+      "title": "Risky attachment type (.docm)",
+      "evidence": "INV-88213.pdf.docm",
+      "category": "attachment"
+    },
+    {
+      "id": "ATT-DOUBLEEXT",
+      "severity": "high",
+      "title": "Double extension disguises the real file type",
+      "evidence": "INV-88213.pdf.docm looks like .pdf but is .docm",
+      "category": "attachment"
+    },
+    {
+      "id": "ATT-MACRO",
+      "severity": "high",
+      "title": "Macro-enabled Office document",
+      "evidence": "INV-88213.pdf.docm",
+      "category": "attachment"
+    },
+    {
+      "id": "CONTENT-MACRO_LURE",
+      "severity": "high",
+      "title": "Macro Lure language",
+      "evidence": "enable content, protected view",
+      "category": "social engineering"
+    },
+    {
+      "id": "ATT-MIMEMISMATCH",
+      "severity": "medium",
+      "title": "Declared MIME type does not match the extension",
+      "evidence": "INV-88213.pdf.docm declared as application/pdf",
+      "category": "attachment"
+    },
+    {
+      "id": "CONTENT-FINANCIAL",
+      "severity": "medium",
+      "title": "Financial language",
+      "evidence": "invoice, overdue, payment",
+      "category": "social engineering"
+    },
+    {
+      "id": "AUTH-DKIM",
+      "severity": "low",
+      "title": "DKIM none",
+      "evidence": "message is not signed by a valid key",
+      "category": "authentication"
+    },
+    {
+      "id": "AUTH-NODMARC",
+      "severity": "low",
+      "title": "No DMARC result for sender domain",
+      "evidence": "globalfreight-invoices.test publishes no DMARC policy",
+      "category": "authentication"
+    },
+    {
+      "id": "CONTENT-URGENCY",
+      "severity": "low",
+      "title": "Urgency language",
+      "evidence": "avoid, today",
+      "category": "social engineering"
+    }
+  ],
+  "urls": [],
+  "attachments": [
+    {
+      "filename": "INV-88213.pdf.docm",
+      "declared_type": "application/pdf",
+      "size": 148,
+      "sha256": "edc1f8d64de9700f30433bd54cbc3db623cfa825562796e56ca500881fbbd732",
+      "flags": [
+        "ATT-RISKY",
+        "ATT-DOUBLEEXT",
+        "ATT-MIMEMISMATCH",
+        "ATT-MACRO"
+      ]
+    }
+  ],
+  "iocs": {
+    "ips": [
+      "203.0.113.150"
+    ],
+    "domains": [
+      "globalfreight-invoices.test"
+    ],
+    "urls": [],
+    "emails": [
+      "accounts@globalfreight-invoices.test"
+    ],
+    "sha256": [
+      "edc1f8d64de9700f30433bd54cbc3db623cfa825562796e56ca500881fbbd732"
+    ]
+  },
+  "recommendations": [
+    {
+      "type": "Response",
+      "area": "triage",
+      "action": "Purge the message from all mailboxes, block the IOCs, and check whether anyone clicked, replied or entered credentials (reset and revoke sessions if so)."
+    },
+    {
+      "type": "Policy",
+      "area": "authentication",
+      "action": "Move DMARC to p=quarantine then p=reject; quarantine SPF hard-fail and DMARC-fail mail at the gateway."
+    },
+    {
+      "type": "Policy",
+      "area": "attachment",
+      "action": "Block HTML, macro-enabled and executable attachments from external senders; detonate others in a sandbox; block internet macros by GPO."
+    },
+    {
+      "type": "Awareness",
+      "area": "social engineering",
+      "action": "Train users on urgency, secrecy and payment-change red flags; promote the Report Phish button; run simulations."
+    }
+  ]
+}

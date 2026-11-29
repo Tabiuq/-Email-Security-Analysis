@@ -1,0 +1,197 @@
+{
+  "file": "04_spoofed_payroll_redirect.eml",
+  "verdict": "MALICIOUS",
+  "score": 100,
+  "subject": "Your November payslip is ready - review salary adjustment",
+  "date": "Wed, 25 Nov 2026 07:52:01 +0000",
+  "from": {
+    "name": "Northbridge Payroll",
+    "address": "payroll@northbridge.example"
+  },
+  "return_path": "bounce-77213@mailer-x.test",
+  "reply_to": "",
+  "source_ip": "203.0.113.88",
+  "authentication": {
+    "spf": "fail",
+    "dkim": "none",
+    "dmarc": "fail",
+    "dmarc_policy": "none"
+  },
+  "hops": [
+    {
+      "hop": 1,
+      "from": "localhost",
+      "by": "bulk-sender-02.mailer-x.test",
+      "ip": "127.0.0.1",
+      "helo": "",
+      "time": "2026-11-25T07:52:03+00:00",
+      "delay_s": null
+    },
+    {
+      "hop": 2,
+      "from": "unknown",
+      "by": "mx1.northbridge.example",
+      "ip": "203.0.113.88",
+      "helo": "northbridge.example",
+      "time": "2026-11-25T11:07:17+00:00",
+      "delay_s": 11714
+    },
+    {
+      "hop": 3,
+      "from": "mx1.northbridge.example",
+      "by": "mbx01.northbridge.example",
+      "ip": "10.20.0.5",
+      "helo": "",
+      "time": "2026-11-25T11:07:19+00:00",
+      "delay_s": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "AUTH-DMARC",
+      "severity": "critical",
+      "title": "DMARC fail - From domain not authenticated",
+      "evidence": "header.from=northbridge.example, policy p=none (p=none let it through)",
+      "category": "authentication"
+    },
+    {
+      "id": "HDR-HELO",
+      "severity": "high",
+      "title": "External server claims to be an internal host (HELO)",
+      "evidence": "HELO northbridge.example from 203.0.113.88",
+      "category": "spoofing"
+    },
+    {
+      "id": "AUTH-SPF",
+      "severity": "high",
+      "title": "SPF fail",
+      "evidence": "sending IP 203.0.113.88 is not authorised for mailer-x.test",
+      "category": "authentication"
+    },
+    {
+      "id": "URL-REDIRECT",
+      "severity": "high",
+      "title": "Open redirect: link bounces to another URL",
+      "evidence": "track.mailer-x.test -> https://payroll-northbridge.example.secure-hr.test/login",
+      "category": "url"
+    },
+    {
+      "id": "URL-BRANDSUB",
+      "severity": "high",
+      "title": "Trusted name used in the subdomain of an unrelated domain",
+      "evidence": "payroll-northbridge.example.secure-hr.test: 'northbridge' appears left of the real domain secure-hr.test",
+      "category": "url"
+    },
+    {
+      "id": "ALIGN-RETURNPATH",
+      "severity": "medium",
+      "title": "Return-Path does not align with From",
+      "evidence": "From northbridge.example vs Return-Path mailer-x.test",
+      "category": "spoofing"
+    },
+    {
+      "id": "CONTENT-FINANCIAL",
+      "severity": "medium",
+      "title": "Financial language",
+      "evidence": "direct deposit, payment, payslip, salary",
+      "category": "social engineering"
+    },
+    {
+      "id": "CONTENT-CREDENTIAL",
+      "severity": "medium",
+      "title": "Credential language",
+      "evidence": "confirm your, login",
+      "category": "social engineering"
+    },
+    {
+      "id": "HDR-DELAY",
+      "severity": "low",
+      "title": "Long delay between relay hops",
+      "evidence": "hop 2 arrived 195 min after the previous hop (bulk or queued sending)",
+      "category": "headers"
+    },
+    {
+      "id": "AUTH-DKIM",
+      "severity": "low",
+      "title": "DKIM none",
+      "evidence": "message is not signed by a valid key",
+      "category": "authentication"
+    },
+    {
+      "id": "CONTENT-URGENCY",
+      "severity": "low",
+      "title": "Urgency language",
+      "evidence": "avoid, before friday",
+      "category": "social engineering"
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://track.mailer-x.test/r?u=https%3A%2F%2Fpayroll-northbridge.example.secure-hr.test%2Flogin",
+      "display_text": "View payslip",
+      "host": "track.mailer-x.test",
+      "flags": [
+        "URL-REDIRECT"
+      ]
+    },
+    {
+      "url": "https://payroll-northbridge.example.secure-hr.test/login",
+      "display_text": "",
+      "host": "payroll-northbridge.example.secure-hr.test",
+      "flags": [
+        "URL-BRANDSUB"
+      ]
+    }
+  ],
+  "attachments": [],
+  "iocs": {
+    "ips": [
+      "203.0.113.88"
+    ],
+    "domains": [
+      "payroll-northbridge.example.secure-hr.test",
+      "track.mailer-x.test"
+    ],
+    "urls": [
+      "https://payroll-northbridge.example.secure-hr.test/login",
+      "https://track.mailer-x.test/r?u=https%3A%2F%2Fpayroll-northbridge.example.secure-hr.test%2Flogin"
+    ],
+    "emails": [
+      "bounce-77213@mailer-x.test",
+      "payroll@northbridge.example"
+    ],
+    "sha256": []
+  },
+  "recommendations": [
+    {
+      "type": "Response",
+      "area": "triage",
+      "action": "Purge the message from all mailboxes, block the IOCs, and check whether anyone clicked, replied or entered credentials (reset and revoke sessions if so)."
+    },
+    {
+      "type": "Process",
+      "area": "headers",
+      "action": "Feed sender IPs and domains into the SIEM blocklist; hunt for other recipients of the same campaign."
+    },
+    {
+      "type": "Policy",
+      "area": "spoofing",
+      "action": "Enable anti-spoofing and lookalike-domain detection; register common typos of your domain; flag Reply-To mismatches."
+    },
+    {
+      "type": "Policy",
+      "area": "authentication",
+      "action": "Move DMARC to p=quarantine then p=reject; quarantine SPF hard-fail and DMARC-fail mail at the gateway."
+    },
+    {
+      "type": "Policy",
+      "area": "url",
+      "action": "Enable URL rewriting / time-of-click scanning; block newly registered and lookalike domains; strip userinfo URLs."
+    },
+    {
+      "type": "Awareness",
+      "area": "social engineering",
+      "action": "Train users on urgency, secrecy and payment-change red flags; promote the Report Phish button; run simulations."
+    }
+  ]
+}

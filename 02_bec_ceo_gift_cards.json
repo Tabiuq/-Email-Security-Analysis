@@ -1,0 +1,146 @@
+{
+  "file": "02_bec_ceo_gift_cards.eml",
+  "verdict": "MALICIOUS",
+  "score": 80,
+  "subject": "Quick favor - confidential",
+  "date": "Mon, 23 Nov 2026 08:14:44 +0000",
+  "from": {
+    "name": "Daniel Reeves - CEO",
+    "address": "dreeves.ceo.office@freemail.example"
+  },
+  "return_path": "dreeves.ceo.office@freemail.example",
+  "reply_to": "d.reeves.exec@mailbox-secure.test",
+  "source_ip": "198.51.100.17",
+  "authentication": {
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "dmarc_policy": "none"
+  },
+  "hops": [
+    {
+      "hop": 1,
+      "from": "out-17.smtp.freemail.example",
+      "by": "mx1.northbridge.example",
+      "ip": "198.51.100.17",
+      "helo": "",
+      "time": "2026-11-23T08:14:50+00:00",
+      "delay_s": null
+    },
+    {
+      "hop": 2,
+      "from": "mx1.northbridge.example",
+      "by": "mbx01.northbridge.example",
+      "ip": "10.20.0.5",
+      "helo": "",
+      "time": "2026-11-23T08:14:52+00:00",
+      "delay_s": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "SPOOF-EXEC",
+      "severity": "high",
+      "title": "Executive title in display name from an external free webmail address",
+      "evidence": "\"Daniel Reeves - CEO\" <dreeves.ceo.office@freemail.example>",
+      "category": "impersonation"
+    },
+    {
+      "id": "BEC-PATTERN",
+      "severity": "high",
+      "title": "Business email compromise pattern",
+      "evidence": "urgent/secret financial request with no links or attachments (nothing for a filter to scan)",
+      "category": "impersonation"
+    },
+    {
+      "id": "ALIGN-REPLYTO",
+      "severity": "medium",
+      "title": "Reply-To diverts replies to a different domain",
+      "evidence": "From freemail.example -> Reply-To d.reeves.exec@mailbox-secure.test",
+      "category": "spoofing"
+    },
+    {
+      "id": "CONTENT-SECRECY",
+      "severity": "medium",
+      "title": "Secrecy language",
+      "evidence": "board meeting, can't take calls, confidential, don't mention",
+      "category": "social engineering"
+    },
+    {
+      "id": "CONTENT-FINANCIAL",
+      "severity": "medium",
+      "title": "Financial language",
+      "evidence": "gift card",
+      "category": "social engineering"
+    },
+    {
+      "id": "SENDER-FREEMAIL",
+      "severity": "low",
+      "title": "Sent from a free webmail provider",
+      "evidence": "freemail.example",
+      "category": "sender"
+    },
+    {
+      "id": "CONTENT-URGENCY",
+      "severity": "low",
+      "title": "Urgency language",
+      "evidence": "as soon as possible, today, urgent",
+      "category": "social engineering"
+    },
+    {
+      "id": "AUTH-PASS",
+      "severity": "info",
+      "title": "SPF, DKIM and DMARC all pass",
+      "evidence": "freemail.example really sent this - authentication proves the domain, not the intent",
+      "category": "authentication"
+    }
+  ],
+  "urls": [],
+  "attachments": [],
+  "iocs": {
+    "ips": [
+      "198.51.100.17"
+    ],
+    "domains": [
+      "freemail.example"
+    ],
+    "urls": [],
+    "emails": [
+      "d.reeves.exec@mailbox-secure.test",
+      "dreeves.ceo.office@freemail.example"
+    ],
+    "sha256": []
+  },
+  "recommendations": [
+    {
+      "type": "Response",
+      "area": "triage",
+      "action": "Purge the message from all mailboxes, block the IOCs, and check whether anyone clicked, replied or entered credentials (reset and revoke sessions if so)."
+    },
+    {
+      "type": "Policy",
+      "area": "authentication",
+      "action": "Move DMARC to p=quarantine then p=reject; quarantine SPF hard-fail and DMARC-fail mail at the gateway."
+    },
+    {
+      "type": "Policy",
+      "area": "spoofing",
+      "action": "Enable anti-spoofing and lookalike-domain detection; register common typos of your domain; flag Reply-To mismatches."
+    },
+    {
+      "type": "Policy",
+      "area": "impersonation",
+      "action": "Turn on executive and vendor impersonation protection; require out-of-band verification for payment or bank changes."
+    },
+    {
+      "type": "Awareness",
+      "area": "sender",
+      "action": "Tag external mail with a banner; teach staff that executives don't use personal webmail for business requests."
+    },
+    {
+      "type": "Awareness",
+      "area": "social engineering",
+      "action": "Train users on urgency, secrecy and payment-change red flags; promote the Report Phish button; run simulations."
+    }
+  ]
+}
