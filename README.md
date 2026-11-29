@@ -4,6 +4,10 @@ Hands-on phishing analysis: inspect email headers and payloads, identify spoofin
 
 The lab includes seven realistic (and fully inert) sample emails, a Python analyzer that triages them the way a SOC analyst would, a guided exercise with an answer key, and a mitigation playbook.
 
+## Interactive simulation
+
+Open [`Phishing Triage Simulation.html`](Phishing%20Triage%20Simulation.html) locally in any modern browser, or play it online: **[Phishing Triage Simulation](https://tabiuq.github.io/-Email-Security-Analysis/Phishing%20Triage%20Simulation.html)** (GitHub Pages).
+
 ## Samples
 
 | # | Sample | Technique | Analyzer verdict |
